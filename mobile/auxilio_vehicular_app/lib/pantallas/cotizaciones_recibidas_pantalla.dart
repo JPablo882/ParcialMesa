@@ -25,7 +25,7 @@ class _CotizacionesRecibidasPantallaState
   bool _cargando = true;
   Timer? _timerRefresco;
 
-  final String _baseUrl = "http://192.168.0.9:8000/api";
+  final String _baseUrl = "http://3.90.40.116:8000/api";
 
   @override
   void initState() {

@@ -92,7 +92,7 @@ class _PagosPantallaState extends State<PagosPantalla>
   Future<void> _ejecutarBusquedaInteligente(String criterio) async {
     try {
       final url = Uri.parse(
-        'http://192.168.0.9:8000/api/pagos/historial/${widget.userId}?query=$criterio',
+        'http://3.90.40.116:8000/api/pagos/historial/${widget.userId}?query=$criterio',
       );
       final res = await http.get(url);
       if (res.statusCode == 200) {
@@ -160,7 +160,7 @@ class _PagosPantallaState extends State<PagosPantalla>
 
     // 🚀 UNIFICACIÓN DE URL: Estructura transaccional limpia para FastAPI
     final url = Uri.parse(
-      'http://192.168.0.9:8000/api/pagos/reporte/$formatoRuta/${widget.userId}?query=$criterioActual',
+      'http://3.90.40.116:8000/api/pagos/reporte/$formatoRuta/${widget.userId}?query=$criterioActual',
     );
 
     if (await canLaunchUrl(url)) {

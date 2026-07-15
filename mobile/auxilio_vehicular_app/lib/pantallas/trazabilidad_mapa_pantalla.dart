@@ -40,7 +40,7 @@ class _TrazabilidadMapaPantallaState extends State<TrazabilidadMapaPantalla> {
   String _statusIncidente = "en_camino";
   bool _cargandoDatosGeograficos = true; // ⏳ Controla el renderizado asíncrono
 
-   final String _baseUrl = "http://192.168.0.9:8000/api";
+   final String _baseUrl = "http://3.90.40.116:8000/api";
 
   @override
   void initState() {

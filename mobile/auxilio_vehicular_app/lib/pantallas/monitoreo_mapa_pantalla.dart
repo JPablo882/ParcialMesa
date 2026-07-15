@@ -27,7 +27,7 @@ class MonitoreoMapaPantalla extends StatefulWidget {
 
 class _MonitoreoMapaPantallaState extends State<MonitoreoMapaPantalla> {
   Timer? _escuchaTimer;
-   final String _baseUrl = "http://192.168.0.9:8000/api";
+   final String _baseUrl = "http://3.90.40.116:8000/api";
 
   @override
   void initState() {

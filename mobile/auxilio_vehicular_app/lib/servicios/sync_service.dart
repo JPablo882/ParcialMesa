@@ -7,7 +7,7 @@ import '../main.dart'; // Importación para acceder al navigatorKey global
 import '../pantallas/monitoreo_mapa_pantalla.dart'; // Ajusta la ruta según tu estructura
 
 class SyncService {
-   final String _baseUrl = "http://192.168.0.9:8000/api";
+   final String _baseUrl = "http://3.90.40.116:8000/api";
   bool _estaSincronizando = false;
 
   // Inicializa la escucha activa del estado de la red

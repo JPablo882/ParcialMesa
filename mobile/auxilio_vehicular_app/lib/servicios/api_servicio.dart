@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import 'notificacion_servicio.dart'; // 👈 Agrega este import definitivo
 
 class ApiServicio {
-  final String urlBase = "http://192.168.0.9:8000/api";
+  final String urlBase = "http://3.90.40.116:8000/api";
 
   // LOGIN MOVIL
   // LOGIN MÓVIL CORREGIDO CON CAPTURA DE PUSH
@@ -106,7 +106,7 @@ class ApiServicio {
     try {
       // 🚀 SOLUCIÓN ARQUITECTÓNICA: Pegamos directo al backend transaccional (Puerto 5000)
       // Esto elimina la latencia de Whisper y asegura que los candados SQL respondan al instante
-      final url = Uri.parse('http://192.168.0.9:8000/api/incidentes/crear-ia');
+      final url = Uri.parse('http://3.90.40.116:8000/api/incidentes/crear-ia');
 
       final res = await http
           .post(

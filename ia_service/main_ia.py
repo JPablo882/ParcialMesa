@@ -13,7 +13,7 @@ app = FastAPI(title="IA Service")
 model = whisper.load_model("tiny")
 
 # Modificación en ia_service\main_ia.py
-BACKEND_URL = "http://192.168.0.9:8000/api/incidentes/crear-ia"
+BACKEND_URL = "http://3.90.40.116:8000/api/incidentes/crear-ia"
 
 def normalizar(texto: str) -> str:
     if not texto:
