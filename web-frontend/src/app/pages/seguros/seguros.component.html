@@ -1,0 +1,68 @@
+<div class="seguros-container">
+  <div class="header">
+    <h1>🛡️ Gestión de Seguros Vehiculares</h1>
+    <p>Administra las pólizas de cobertura mensual de tus clientes</p>
+  </div>
+
+  <div class="grid-layout">
+    <!-- SECCIÓN IZQUIERDA: LISTADO DE SEGUROS -->
+    <div class="left-section">
+      <div class="card card-table">
+        <h2>Clientes Asegurados</h2>
+        <div *ngIf="loading" class="loading-state">
+          <div class="spinner"></div>
+          <p>Cargando pólizas de seguros...</p>
+        </div>
+        <div *ngIf="!loading && seguros.length === 0" class="empty-state">
+          <p>No hay clientes registrados en el sistema de seguros. Registra una nueva póliza a la derecha.</p>
+        </div>
+
+        <table *ngIf="!loading && seguros.length > 0" class="styled-table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Documento (CI/Carnet)</th>
+              <th>Cuota Mensual</th>
+              <th>Fecha Registro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let seg of seguros">
+              <td><strong>{{ seg.nombre_cliente }}</strong></td>
+              <td><span class="carnet-badge">{{ seg.carnet }}</span></td>
+              <td class="price">Bs. {{ seg.cuota_mensual | number:'1.2-2' }} / mes</td>
+              <td class="date-cell">{{ seg.fecha_registro | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECCIÓN DERECHA: REGISTRO DE SEGURO -->
+    <div class="right-section">
+      <div class="card card-form">
+        <h2>Registrar Póliza de Seguro</h2>
+        <p>Introduce los datos para afiliar a un cliente al seguro mensual</p>
+
+        <div class="form-group">
+          <label>Nombre del Cliente:</label>
+          <input type="text" [(ngModel)]="nombreCliente" placeholder="Ej. Carlos Mendoza Quiroga" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Número de Carnet (CI / Ext.):</label>
+          <input type="text" [(ngModel)]="carnet" placeholder="Ej. 1234567 LP" class="form-control text-uppercase">
+        </div>
+
+        <div class="form-group">
+          <label>Cuota Mensual a Pagar (Bs.):</label>
+          <input type="number" [(ngModel)]="cuotaMensual" min="1" placeholder="Ej. 200.00" class="form-control">
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="registrarSeguro()">
+          Afiliar al Seguro
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

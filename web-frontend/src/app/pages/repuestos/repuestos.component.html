@@ -1,0 +1,103 @@
+<div class="repuestos-container">
+  <div class="header">
+    <h1>📦 Almacén y Gestión de Repuestos</h1>
+    <p>Administra el inventario del taller y carga repuestos a las órdenes de tus clientes</p>
+  </div>
+
+  <div class="grid-layout">
+    <!-- SECCIÓN IZQUIERDA: INVENTARIO -->
+    <div class="left-section">
+      <div class="card card-table">
+        <h2>Inventario Actual</h2>
+        <div *ngIf="loading" class="loading-state">
+          <div class="spinner"></div>
+          <p>Cargando repuestos...</p>
+        </div>
+        <div *ngIf="!loading && repuestos.length === 0" class="empty-state">
+          <p>El almacén está vacío. Agrega repuestos usando el panel de la derecha.</p>
+        </div>
+
+        <table *ngIf="!loading && repuestos.length > 0" class="styled-table">
+          <thead>
+            <tr>
+              <th>Repuesto</th>
+              <th>Precio Unitario</th>
+              <th>Stock Disponible</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let rep of repuestos">
+              <td><strong>{{ rep.nombre }}</strong></td>
+              <td class="price">Bs. {{ rep.precio | number:'1.2-2' }}</td>
+              <td>
+                <span class="stock-badge" [class.low-stock]="rep.stock <= 2">
+                  {{ rep.stock }} u.
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECCIÓN DERECHA: FORMULARIOS -->
+    <div class="right-section">
+      <!-- FORM 1: AGREGAR AL INVENTARIO -->
+      <div class="card card-form">
+        <h2>Añadir al Almacén</h2>
+        <p>Registra un nuevo repuesto en tu inventario general</p>
+        
+        <div class="form-group">
+          <label>Nombre del Repuesto:</label>
+          <input type="text" [(ngModel)]="nombreNuevo" placeholder="Ej. Pastillas de freno Brembo" class="form-control">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group half-width">
+            <label>Precio de Venta (Bs.):</label>
+            <input type="number" [(ngModel)]="precioNuevo" min="0" placeholder="0.00" class="form-control">
+          </div>
+
+          <div class="form-group half-width">
+            <label>Stock Inicial:</label>
+            <input type="number" [(ngModel)]="stockNuevo" min="0" placeholder="0" class="form-control">
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="registrarRepuesto()">
+          Añadir Repuesto
+        </button>
+      </div>
+
+      <!-- FORM 2: ASIGNAR REPUESTO A VEHÍCULO -->
+      <div class="card card-form card-assign">
+        <h2>Asignar Repuesto a un Vehículo</h2>
+        <p>Carga repuestos del almacén al mantenimiento activo de un auto</p>
+
+        <div class="form-group">
+          <label>Placa del Vehículo:</label>
+          <input type="text" [(ngModel)]="placaVehiculo" placeholder="Ej. 1234-XYZ" class="form-control text-uppercase">
+        </div>
+
+        <div class="form-group">
+          <label>Seleccionar Repuesto:</label>
+          <select [(ngModel)]="repuestoSeleccionadoId" class="form-control select-control">
+            <option value="" disabled selected>-- Elegir repuesto del almacén --</option>
+            <option *ngFor="let rep of repuestos" [value]="rep.id" [disabled]="rep.stock <= 0">
+              {{ rep.nombre }} (Stock: {{ rep.stock }} u.) - Bs. {{ rep.precio }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Cantidad a ocupar:</label>
+          <input type="number" [(ngModel)]="cantidadUsar" min="1" class="form-control">
+        </div>
+
+        <button class="btn btn-success btn-block" (click)="asignarRepuesto()">
+          Descontar y Cargar a Cuenta
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

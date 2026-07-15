@@ -1,0 +1,124 @@
+<div class="mantenimiento-container">
+  <div class="header">
+    <h1>📅 Mantenimientos Preventivos</h1>
+    <p>Agenda citas y registra las bitácoras de trabajo para tus clientes</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando solicitudes...</p>
+  </div>
+
+  <div *ngIf="!loading && mantenimientos.length === 0" class="empty-state">
+    <p>No tienes solicitudes de mantenimiento preventivo registradas.</p>
+  </div>
+
+  <div *ngIf="!loading && mantenimientos.length > 0" class="table-card">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Vehículo</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+          <th>Cita / Detalles</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mant of mantenimientos">
+          <td>
+            <div class="cliente-info">
+              <strong>{{ mant.nombre_cliente }}</strong>
+              <span>📞 {{ mant.telefono_cliente }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="vehicle-info">
+              <span class="placa">{{ mant.vehiculo_placa }}</span>
+              <span class="modelo">{{ mant.vehiculo_modelo || 'Sin modelo' }}</span>
+            </div>
+          </td>
+          <td class="desc-cell">{{ mant.descripcion_cliente || 'N/A' }}</td>
+          <td>
+            <span class="badge" [ngClass]="getStatusClass(mant.status)">
+              {{ mant.status | uppercase }}
+            </span>
+          </td>
+          <td>
+            <div *ngIf="mant.status === 'programado' || mant.status === 'completado'" class="programmed-info">
+              <div class="datetime">📅 {{ mant.fecha_programada }} a las {{ mant.hora_programada }}</div>
+              <div *ngIf="mant.status === 'completado'" class="detalles-trabajo">
+                <strong>Trabajo realizado:</strong> {{ mant.detalles_mantenimiento }}
+              </div>
+            </div>
+            <span *ngIf="mant.status === 'solicitado'" class="no-date">Sin programar</span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button 
+                *ngIf="mant.status === 'solicitado'" 
+                class="btn btn-primary" 
+                (click)="abrirProgramar(mant)">
+                Programar Cita
+              </button>
+              <button 
+                *ngIf="mant.status === 'programado'" 
+                class="btn btn-success" 
+                (click)="abrirCompletar(mant)">
+                Completar y Registrar
+              </button>
+              <span *ngIf="mant.status === 'completado'" class="done-label">Servicio Terminado ✅</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MODAL: PROGRAMAR CITA -->
+  <div class="modal-overlay" *ngIf="mostrarModalProgramar">
+    <div class="modal-card">
+      <h3>Programar Fecha y Hora de Cita</h3>
+      <p>Cliente: <strong>{{ mantenimientoSeleccionado?.nombre_cliente }}</strong></p>
+      
+      <div class="form-group">
+        <label>Fecha de la Cita:</label>
+        <input type="date" [(ngModel)]="fechaProgramada" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Hora de la Cita:</label>
+        <input type="time" [(ngModel)]="horaProgramada" class="form-control">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="cerrarProgramar()">Cancelar</button>
+        <button class="btn btn-primary" (click)="guardarProgramacion()">Programar Cita</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTRAR TRABAJO COMPLETADO -->
+  <div class="modal-overlay" *ngIf="mostrarModalCompletar">
+    <div class="modal-card">
+      <h3>Completar Mantenimiento</h3>
+      <p>Escribe detalladamente todo lo que le hiciste al vehículo:</p>
+      <p>Vehículo Placa: <strong>{{ mantenimientoSeleccionado?.vehiculo_placa }}</strong></p>
+      
+      <div class="form-group">
+        <label>Detalles del Mantenimiento:</label>
+        <textarea 
+          [(ngModel)]="detallesMantenimiento" 
+          placeholder="Ej. Se le realizó cambio de aceite Castrol, filtros de aire y gasolina nuevos, y se calibraron las balatas de los frenos delanteros."
+          rows="5" 
+          class="form-control"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="cerrarCompletar()">Cancelar</button>
+        <button class="btn btn-success" (click)="guardarCompleto()">Guardar y Finalizar</button>
+      </div>
+    </div>
+  </div>
+</div>
