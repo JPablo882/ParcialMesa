@@ -2158,6 +2158,7 @@ def iniciar_camino_incidente(
             detail="No existe el taller enviado."
         )
 
+
     # Verificar si el taller ya tiene un servicio activo
     ocupado = db.execute(
         text("""
